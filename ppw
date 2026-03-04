@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premier Power Wash (PPW) | Somerset County, NJ</title>
+  <meta name="description" content="Premier Power Wash (PPW) serves Somerset County, NJ. Driveways, siding, decks, patios & more. Fast quotes, fair prices, great results." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#101a33;
+      --muted:#9fb0d0;
+      --text:#eaf0ff;
+      --accent:#4fd1c5;
+      --accent2:#60a5fa;
+      --danger:#fb7185;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+      --ring: 0 0 0 3px rgba(79,209,197,.25);
+      font-synthesis-weight: none;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(96,165,250,.28), transparent 55%),
+        radial-gradient(900px 500px at 90% 0%, rgba(79,209,197,.22), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(251,113,133,.12), transparent 60%),
+        var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+      padding:12px 16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:650;
+      cursor:pointer;
+      transition:.2s transform, .2s background, .2s border;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(79,209,197,.95), rgba(96,165,250,.95));
+      border-color: rgba(255,255,255,.10);
+      color:#06101f;
+      box-shadow: 0 12px 30px rgba(79,209,197,.18);
+    }
+    .btn.primary:hover{transform: translateY(-2px)}
+    .pill{
+      display:inline-flex; gap:.5rem; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+    }
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(11,18,32,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:850; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(79,209,197,.95), rgba(96,165,250,.95));
+      display:grid; place-items:center; color:#06101f; font-weight:950;
+      box-shadow: 0 12px 30px rgba(96,165,250,.15);
+    }
+    .navlinks{display:flex; gap:16px; align-items:center}
+    .navlinks a{
+      color:var(--muted);
+      font-weight:650;
+      padding:8px 10px;
+      border-radius:12px;
+      transition:.2s background, .2s color;
+    }
+    .navlinks a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .navcta{display:flex; gap:10px; align-items:center}
+    .burger{display:none}
+
+    .hero{padding:54px 0 22px;}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .heroCard{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroMain{padding:26px}
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 56ch;
+      margin: 0 0 18px;
+    }
+    .heroBullets{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:10px; margin:18px 0 6px;
+    }
+    .bullet{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-weight:650;
+      font-size: 14px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--accent);
+      margin-top:5px;
+      box-shadow: 0 0 0 4px rgba(79,209,197,.15);
+      flex:0 0 auto;
+    }
+    .heroActions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .trustRow{
+      margin-top:18px;
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color: var(--muted);
+      font-weight:650;
+      font-size: 13px;
+    }
+
+    .quoteCard{padding:22px}
+    .quoteHead{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+    .quoteHead h3{margin:0; font-size:18px}
+    .quoteHead p{margin:6px 0 0; color:var(--muted); font-size:13px; font-weight:600}
+    form{margin-top:14px; display:grid; gap:10px}
+    .row2{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+    label{display:grid; gap:6px; font-size:12px; color:var(--muted); font-weight:700}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(7,12,22,.55);
+      color: var(--text);
+      outline:none;
+      transition: .15s border, .15s box-shadow;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(79,209,197,.55);
+      box-shadow: var(--ring);
+    }
+    textarea{min-height:92px; resize:vertical}
+    .smallNote{color:var(--muted); font-size:12px; font-weight:600}
+    .success{
+      display:none;
+      padding:12px 12px;
+      border-radius:14px;
+      background: rgba(79,209,197,.14);
+      border: 1px solid rgba(79,209,197,.35);
+      color: #d7fff8;
+      font-weight:700;
+      font-size:13px;
+    }
+
+    section{padding:26px 0}
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:12px;
+    }
+    .sectionHead h2{margin:0; font-size:24px; letter-spacing:-.4px}
+    .sectionHead p{margin:0; color:var(--muted); max-width:62ch; font-weight:600}
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      padding:16px;
+    }
+    .card h4{margin:4px 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-weight:600; font-size:13px}
+    .icon{
+      width:44px; height:44px; border-radius:16px;
+      display:grid; place-items:center;
+      background: rgba(96,165,250,.14);
+      border: 1px solid rgba(96,165,250,.22);
+    }
+
+    .pricing{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .priceCard{
+      position:relative;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.10);
+      padding:18px;
+      overflow:hidden;
+    }
+    .badge{
+      position:absolute; top:14px; right:14px;
+      font-size:12px; font-weight:800; color:#051025;
+      background: linear-gradient(135deg, rgba(79,209,197,.95), rgba(96,165,250,.95));
+      padding:6px 10px; border-radius:999px;
+    }
+    .priceCard h3{margin:2px 0 0; font-size:18px}
+    .price{font-size:34px; font-weight:900; letter-spacing:-.8px; margin:8px 0 10px}
+    .price small{font-size:12px; color:var(--muted); font-weight:700}
+    .list{margin:10px 0 14px; padding:0; list-style:none; display:grid; gap:8px}
+    .list li{display:flex; gap:10px; color:var(--muted); font-weight:650}
+    .check{
+      width:18px; height:18px; border-radius:6px;
+      background: rgba(79,209,197,.15);
+      border:1px solid rgba(79,209,197,.35);
+      display:grid; place-items:center;
+      flex:0 0 auto;
+      margin-top:2px;
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .steps{display:grid; gap:10px}
+    .step{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:14px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .num{
+      width:30px; height:30px; border-radius:12px;
+      background: rgba(79,209,197,.14);
+      border:1px solid rgba(79,209,197,.30);
+      display:grid; place-items:center; font-weight:900;
+      flex:0 0 auto;
+    }
+    .step b{display:block; margin-bottom:2px}
+    .step span{color:var(--muted); font-weight:600; font-size:13px}
+
+    footer{
+      padding:24px 0 70px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-weight:600;
+    }
+    .footerGrid{
+      display:grid; grid-template-columns: 1.3fr .7fr .7fr;
+      gap:14px;
+      align-items:start;
+    }
+    .footerGrid a{color:var(--muted)}
+    .footerGrid a:hover{color:var(--text)}
+    .tiny{font-size:12px; color:rgba(159,176,208,.85)}
+    .stickyCall{
+      position:fixed;
+      left:14px;
+      right:14px;
+      bottom:14px;
+      z-index:60;
+      display:none;
+      gap:10px;
+    }
+    .stickyCall .btn{flex:1}
+    .btn.danger{
+      background: rgba(251,113,133,.12);
+      border-color: rgba(251,113,133,.28);
+      color: #ffd6de;
+    }
+
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns: 1fr}
+      .grid3{grid-template-columns: 1fr}
+      .pricing{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+      .footerGrid{grid-template-columns: 1fr}
+      .navlinks{display:none}
+      .burger{display:inline-flex}
+      .stickyCall{display:flex}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">PPW</div>
+        <div>
+          <div style="font-size:14px; font-weight:950">Premier Power Wash (PPW)</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:750">Somerset County, NJ • Residential & Commercial</div>
+        </div>
+      </div>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#process">Process</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#quote">Get a Quote</a>
+      </nav>
+
+      <div class="navcta">
+        <a class="btn burger" href="#quote">Get Quote</a>
+        <a class="btn" href="tel:+19734544333">Call (973) 454-4333</a>
+        <a class="btn primary" href="#quote">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap heroGrid">
+        <div class="heroCard">
+          <div class="heroMain">
+            <span class="pill">✅ Serving Somerset County</span>
+            <h1>Clean driveway. Fresh siding. Instant curb appeal.</h1>
+            <p class="sub">
+              Premier Power Wash (PPW) helps homes and businesses across Somerset County, NJ look their best—using the right pressure for the job so surfaces stay protected and spotless.
+            </p>
+
+            <div class="heroBullets">
+              <div class="bullet"><span class="dot"></span> Soft-wash for siding & delicate surfaces</div>
+              <div class="bullet"><span class="dot"></span> Concrete, pavers, and driveway brightening</div>
+              <div class="bullet"><span class="dot"></span> Honest pricing + quick quotes</div>
+              <div class="bullet"><span class="dot"></span> Before/after photos every job</div>
+            </div>
+
+            <div class="heroActions">
+              <a class="btn primary" href="#quote">Get a Fast Quote</a>
+              <a class="btn" href="#pricing">See Pricing</a>
+              <a class="btn" href="#services">What We Clean</a>
+            </div>
+
+            <div class="trustRow">
+              <span>⭐ 5.0 rating</span>
+              <span>•</span>
+              <span>⏱ Avg response: under 10 minutes</span>
+              <span>•</span>
+              <span>📍 Somerset County, NJ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="heroCard" id="quote">
+          <div class="quoteCard">
+            <div class="quoteHead">
+              <div>
+                <h3>Request a Quote</h3>
+                <p>Tell us what you need. We’ll reply with a price + available times.</p>
+              </div>
+              <span class="pill">Free</span>
+            </div>
+
+            <div class="success" id="successBox">✅ Got it — your request is ready. (Demo form: it won’t actually send.)</div>
+
+            <form id="quoteForm">
+              <div class="row2">
+                <label>
+                  Name
+                  <input required name="name" placeholder="Your name" />
+                </label>
+                <label>
+                  Phone
+                  <input required name="phone" placeholder="(973) 454-4333" />
+                </label>
+              </div>
+
+              <label>
+                Service
+                <select name="service">
+                  <option>Driveway / Concrete</option>
+                  <option>House Wash (Soft Wash)</option>
+                  <option>Deck / Patio</option>
+                  <option>Fence</option>
+                  <option>Commercial</option>
+                </select>
+              </label>
+
+              <div class="row2">
+                <label>
+                  Town / ZIP
+                  <input name="zip" placeholder="e.g., Somerville 08876" />
+                </label>
+                <label>
+                  Preferred Date
+                  <input type="date" name="date" />
+                </label>
+              </div>
+
+              <label>
+                Details
+                <textarea name="details" placeholder="Square footage, stains, number of stories, etc."></textarea>
+              </label>
+
+              <button class="btn primary" type="submit">Get My Quote</button>
+              <div class="smallNote">By submitting, you agree to be contacted about your estimate. No spam.</div>
+            </form>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+              <a class="btn" href="sms:+19734544333?&body=Hi%20PPW!%20Can%20I%20get%20a%20quote%20for%20pressure%20washing%3F">Text Us</a>
+              <a class="btn" href="mailto:premierpowerwashppw@gmail.com?subject=Quote%20Request&body=Hi%20PPW%2C%20I%27d%20like%20a%20quote%20for%20...">Email</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Services</h2>
+            <p>Professional wash methods that clean deep without damaging surfaces.</p>
+          </div>
+          <a class="btn" href="#quote">Get Quote</a>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="icon">🏠</div>
+            <h4>House Wash (Soft Wash)</h4>
+            <p>Safely removes algae, mold, and grime from siding & stucco.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🛣️</div>
+            <h4>Driveways & Concrete</h4>
+            <p>Surface cleaning + edge rinsing for a bright, even finish.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🪵</div>
+            <h4>Decks & Patios</h4>
+            <p>Gentle wash for wood/composite + stone/pavers cleanup.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🧱</div>
+            <h4>Brick & Pavers</h4>
+            <p>Restore curb appeal and reduce slippery buildup.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🧯</div>
+            <h4>Commercial</h4>
+            <p>Storefronts, sidewalks, entrances, and service areas.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🪟</div>
+            <h4>Extras</h4>
+            <p>Fences, garages, outdoor furniture, and more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="sectionHead">
+          <div>
+            <h2>Simple Pricing</h2>
+            <p>Exact pricing depends on size and condition — these ranges help you estimate.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <div class="priceCard">
+            <h3>Starter</h3>
+            <div class="price">$129 <small>from</small></div>
+            <ul class="list">
+              <li><span class="check">✓</span> Small patio / walkway</li>
+              <li><span class="check">✓</span> Spot treatment available</li>
+              <li><span class="check">✓</span> Before/after photos</li>
+            </ul>
+            <a class="btn primary" href="#quote">Get Quote</a>
+          </div>
+
+          <div class="priceCard">
+            <div class="badge">Most Popular</div>
+            <h3>Curb Appeal</h3>
+            <div class="price">$199 <small>from</small></div>
+            <ul class="list">
+              <li><span class="check">✓</span> Standard driveway clean</li>
+              <li><span class="check">✓</span> Sidewalk / porch rinse</li>
+              <li><span class="check">✓</span> Fast scheduling</li>
+            </ul>
+            <a class="btn primary" href="#quote">Book Curb Appeal</a>
+          </div>
+
+          <div class="priceCard">
+            <h3>Full Refresh</h3>
+            <div class="price">$299 <small>from</small></div>
+            <ul class="list">
+              <li><span class="check">✓</span> House soft wash (small/med)</li>
+              <li><span class="check">✓</span> Driveway or patio add-on</li>
+              <li><span class="check">✓</span> Bundle savings</li>
+            </ul>
+            <a class="btn primary" href="#quote">Get Bundle Quote</a>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="card">
+          <b>Bundle tip:</b> Combine driveway + house wash for the best value. Ask PPW for a package price.
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap split">
+        <div>
+          <div class="sectionHead" style="margin-bottom:10px">
+            <div>
+              <h2>How it works</h2>
+              <p>Quick process. Great results. No surprises.</p>
+            </div>
+          </div>
+
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <b>Send details or photos</b>
+                <span>Text us photos and we’ll confirm surface type & size.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <b>Get a clear quote</b>
+                <span>Transparent pricing + an arrival window and time estimate.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <b>We wash safely</b>
+                <span>High pressure where needed, soft-wash where it’s safer.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div>
+                <b>Before/after + easy payment</b>
+                <span>Satisfaction check before we leave. Simple payment options.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="heroCard" id="reviews" style="padding:18px">
+          <div class="sectionHead" style="margin-bottom:10px">
+            <div>
+              <h2 style="font-size:22px">Reviews</h2>
+              <p>Real results people notice.</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:10px">
+            <b>“Driveway looks brand new.”</b>
+            <p style="margin-top:6px">On time, worked fast, and the concrete is noticeably brighter.</p>
+            <p class="tiny" style="margin-top:8px">— Local homeowner</p>
+          </div>
+
+          <div class="card" style="margin-bottom:10px">
+            <b>“House wash was perfect.”</b>
+            <p style="margin-top:6px">No damage to siding and the green algae is completely gone.</p>
+            <p class="tiny" style="margin-top:8px">— Somerset County client</p>
+          </div>
+
+          <div class="card">
+            <b>“Fair price, great communication.”</b>
+            <p style="margin-top:6px">Quick quote over text, easy scheduling, before/after photos.</p>
+            <p class="tiny" style="margin-top:8px">— Repeat customer</p>
+          </div>
+
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+            <a class="btn primary" href="#quote">Get Your Quote</a>
+            <a class="btn" href="#services">See Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="heroCard" style="padding:18px">
+          <div class="sectionHead" style="margin-bottom:10px">
+            <div>
+              <h2 style="font-size:22px">Service Area</h2>
+              <p>Serving Somerset County, NJ — including Somerville, Bridgewater, Hillsborough, Bound Brook, Warren, Bernards, and nearby areas.</p>
+            </div>
+          </div>
+          <div class="grid3">
+            <div class="card"><b>Somerset County</b><p>Primary service area.</p></div>
+            <div class="card"><b>Nearby towns</b><p>Ask about availability.</p></div>
+            <div class="card"><b>Commercial jobs</b><p>We can quote larger jobs around Central NJ.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footerGrid">
+      <div>
+        <div class="brand" style="margin-bottom:10px">
+          <div class="logo">PPW</div>
+          <div>
+            <div style="font-size:14px; font-weight:950; color:var(--text)">Premier Power Wash (PPW)</div>
+            <div style="font-size:12px; color:var(--muted); font-weight:750">Somerset County, NJ • Fast quotes • Safe wash</div>
+          </div>
+        </div>
+        <div class="tiny">© <span id="year"></span> Premier Power Wash. All rights reserved.</div>
+      </div>
+
+      <div>
+        <b style="color:var(--text)">Contact</b><br/>
+        <a href="tel:+19734544333">(973) 454-4333</a><br/>
+        <a href="sms:+19734544333?&body=Hi%20PPW!%20Can%20I%20get%20a%20quote%20for%20pressure%20washing%3F">Text for a quote</a><br/>
+        <span class="tiny">Mon–Sat: 8am–6pm</span>
+      </div>
+
+      <div>
+        <b style="color:var(--text)">Quick Links</b><br/>
+        <a href="#services">Services</a><br/>
+        <a href="#pricing">Pricing</a><br/>
+        <a href="#quote">Get a Quote</a><br/>
+        <span class="tiny">Satisfaction check • Before/after photos</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="stickyCall">
+    <a class="btn danger" href="tel:+19734544333">Call Now</a>
+    <a class="btn primary" href="#quote">Get Quote</a>
+  </div>
+
+  <script>
+    // Demo form handler (doesn't actually send anywhere)
+    const form = document.getElementById('quoteForm');
+    const success = document.getElementById('successBox');
+    const year = document.getElementById('year');
+    year.textContent = new Date().getFullYear();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      success.style.display = 'block';
+      success.scrollIntoView({behavior:'smooth', block:'nearest'});
+      form.reset();
+      setTimeout(() => success.style.display = 'none', 5500);
+    });
+  </script>
+</body>
+</html>
